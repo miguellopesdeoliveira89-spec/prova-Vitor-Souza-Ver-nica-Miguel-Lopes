@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presença</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <main class="main-container">
+        <div class="content-wrapper">
+            <div id="conteudo-app" class="app-content">
+                <div class="layout-grid">
+                    <div class="sidebar-col">
+                        <div class="form-card">
+                            <div class="form-header">
+                                <h2 id="form-titulo">Registrar Presença</h2>
+
+                                <button id="btn-cancelar" class="btn-cancel hidden" >Cancelar Edição</button>
+                            </div>
+
+                            <form id="form-presenca" class="form-body">
+                                <input type="hidden" id="presenca-id" value="">
+
+                                <div class="form-group">
+                                    <label class="form-label" for="user-nome">nome do Aluno <span class="required">*</span></label>
+                                    <input type="text" id="user-nome" class="form-control" placeholder="Ex: Miguel Souza " required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="user-turma ">turma</label>
+                                    <select id="user-turma" class="form-control">
+                                        <option value="DS-1">DS-1</option>
+                                        <option value="DS-2">DS-2</option>
+                                         <option value="DS-3">DS-3</option>
+                                        <option value="ADM-1">ADM-1</option>
+                                        <option value="ADM-2">ADM-2</option>
+                                         <option value="RD-1">RD-1</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" id="btn-salvar" class="btn-submit">
+                                    <i class="fas fa-user-check"></i><span id="btn-salvar-text">Registrar Presença</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="main-col">
+                        <div class="table-card">
+                            <div class="form-header">
+                                <h2 class="form-tittle">Presenças Registradas</h2>
+                                <button onclick="criarTabelaPresencass()" class="btn-refresh">
+                                    <i class="fas fa-sync-alt"></i>Atualizar 
+                                </button>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr class="table-head-row">
+                                            <th>ID</th>
+                                            <th>ALUNO / DATA</th>
+                                            
+                                            <th class="text-container">turma</th>
+                                            <th class="text-container">ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabela-corpo">
+                                        <tr>
+                                            <td colspan="4" class="empty-state">
+                                                <i class="fas fa-spinner fa-spin"></i>
+                                                <br>
+                                                Carregando Dados...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        
+</main>
+
+<div id="toast-container"></div>
+
+<script type="module" src="./script.js"></script>
+
+</body>
+</html>
